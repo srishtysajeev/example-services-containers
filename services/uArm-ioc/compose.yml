@@ -1,0 +1,40 @@
+services:
+
+  uArm-ioc:
+
+    extends:
+      service: linux_ioc
+      file: ../../include/ioc.yml
+
+    image: ghcr.io/srishtysajeev/fastcs-uarm:2025.8.5
+
+    labels:
+      version: 0.1.0
+
+    entrypoint: bash
+    command: -c fastcs-uArm
+
+    privileged: true
+
+    devices:
+      - /dev/ttyACM0:/dev/ttyACM0
+      
+
+    environment:
+      IOCSH_PS1: uArm-ioc >
+      IOC_NAME: uArm-ioc
+
+    volumes:
+      - ../../opi/auto-generated/uArm-ioc:/epics/opi
+
+    configs:
+      - source: uArm-ioc_config
+        target: epics/ioc/config
+
+configs:
+  uArm-ioc_config:
+    file: ./config
+
+include:
+  - path:
+      ../../include/networks.yml

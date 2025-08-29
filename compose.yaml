@@ -19,6 +19,7 @@ include:
   - services/bl01t-ea-test-01/compose.yml
   - services/bl01t-di-cam-01/compose.yml
   - services/bl01t-mo-sim-01/compose.yml
+  - services/uArm-ioc/compose.yml
   - services/gateway/compose.yml
   - services/pvagw/compose.yml
   - services/epics-opis/compose.yml
@@ -34,6 +35,7 @@ services:
     image: ubuntu
     security_opt:
       - label=disable
+      - apparmor:unconfined
     restart: no
     volumes:
       - .:/workspace
